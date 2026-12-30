@@ -31,7 +31,7 @@ stdenv.mkDerivation {
   dontStrip = true;
   outputHashAlgo = "sha256";
   outputHashMode = "recursive";
-  outputHash = "sha256-QjFV5NUw6W3r8V9C8DvLALMjG7nfvU2OqOKrNpu5ob4=";
+  outputHash = "sha256-5cb2/icdBY+UaKVKx0hYhxR12d7BfV7PqF5yfIR/mMM=";
   buildPhase = ''
     export HOME=$TMPDIR
     export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt

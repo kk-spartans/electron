@@ -15,6 +15,7 @@ import {
 import AtomScene, { Subshell, subshellColors } from "@/components/AtomScene";
 import periodicTable from "@exabyte-io/periodic-table.js/periodic-table.json";
 import { loadRDKit, validateStructure } from "@/lib/rdkit";
+import { bondMetalLigands } from "@/lib/bonding";
 import {
   lookupStructure,
   type StructureCandidate,
@@ -2226,7 +2227,7 @@ export default function Home() {
         rotation: 0,
       }));
       const atomById = new Map(created.map((atom) => [atom.id, atom]));
-      const createdBonds: BondEdge[] = payload.bonds.flatMap((bond, index) => {
+      let createdBonds: BondEdge[] = payload.bonds.flatMap((bond, index) => {
         const from = aidToId.get(bond.from),
           to = aidToId.get(bond.to);
         if (!from || !to) return [];
@@ -2333,6 +2334,14 @@ export default function Home() {
           },
         );
       }
+      // Connect fragmented coordination complexes (e.g. cisplatin resolves from
+      // PubChem as separated NH3 molecules plus a PtCl2 unit). Bond any metal
+      // center to an available donor atom in each disconnected component so the
+      // structure renders as one molecule with the metal in the center.
+      createdBonds = bondMetalLigands(created, createdBonds, {
+        isMetal: (element) => metals.has(element),
+      }) as BondEdge[];
+
       const resolvedFormula = payload.formula.normalize("NFKC").replace(/\s+/g, "");
       const displayFormula = resolvedFormula.replace(/\d/g, (digit) => "₀₁₂₃₄₅₆₇₈₉"[Number(digit)]);
       const groupId = Date.now() + 1000;

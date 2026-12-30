@@ -1,3 +1,12 @@
+## [1.8.4](https://github.com/kk-spartans/electron/compare/v1.8.3...v1.8.4) (2026-12-30)
+
+
+### Bug Fixes
+
+* bond disconnected metal centers to ligands in any spawned coordination complex ([88255a7](https://github.com/kk-spartans/electron/commit/88255a74c4b99f761f99f4af7471843421268761))
+* connect fragmented coordination complexes so cisplatin renders bonded to Pt ([5c2c97a](https://github.com/kk-spartans/electron/commit/5c2c97aa25aba7d6a3eb60ef7ac4411106395a5a))
+* **nix:** update bun deps hash after lockfile change ([378e6ed](https://github.com/kk-spartans/electron/commit/378e6edb785c85341268e5923485f5268f95265a))
+
 ## [1.8.3](https://github.com/kk-spartans/electron/compare/v1.8.2...v1.8.3) (2026-10-14)
 
 
